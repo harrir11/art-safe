@@ -1,0 +1,23 @@
+<% content_for :title, "#{@tool.name} · Art Safe" %>
+
+<main class="tool">
+  <p class="category"><%= @tool.category %></p>
+  <h1><%= @tool.name %></h1>
+  <p><%= @tool.summary %></p>
+  <h2>Good to know</h2>
+  <p><%= @tool.caveat %></p>
+  <p><%= link_to "Visit the project's site", @tool.url, rel: "noopener", target: "_blank" %></p>
+</main>
+
+<section class="panel" aria-labelledby="test-heading">
+  <h2 id="test-heading">Test it with AI</h2>
+  <%= turbo_frame_tag "ai-test" do %>
+    <% if @tool.test_kind %>
+      <%= render "test_form", tool: @tool %>
+    <% elsif @tool.category == "Audio Protection" %>
+      <p>There's no test here yet. The AI this site uses (Claude) can't listen to audio files.</p>
+    <% else %>
+      <p>There's no file to test. This tool runs in your browser and changes what trackers see as you browse.</p>
+    <% end %>
+  <% end %>
+</section>

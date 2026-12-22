@@ -1,0 +1,10 @@
+<nav id="sidebar" class="sidebar" aria-label="Protection tools" data-sidebar-target="panel" <%= "hidden" if cookies[:sidebar] == "hidden" %>>
+  <% ProtectionTool.by_category.each do |category, tools| %>
+    <h2><%= category %></h2>
+    <ul>
+      <% tools.each do |tool| %>
+        <li><%= link_to tool.name, tool_path(tool), aria: { current: ("page" if tool == @tool) } %></li>
+      <% end %>
+    </ul>
+  <% end %>
+</nav>
