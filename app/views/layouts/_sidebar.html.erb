@@ -1,10 +1,17 @@
-<nav id="sidebar" class="sidebar" aria-label="Protection tools" data-sidebar-target="panel" <%= "hidden" if cookies[:sidebar] == "hidden" %>>
-  <% ProtectionTool.by_category.each do |category, tools| %>
-    <h2><%= category %></h2>
-    <ul>
-      <% tools.each do |tool| %>
-        <li><%= link_to tool.name, tool_path(tool), aria: { current: ("page" if tool == @tool) } %></li>
-      <% end %>
-    </ul>
-  <% end %>
-</nav>
+<% menu_hidden = cookies[:sidebar] == "hidden" %>
+<div class="sidebar">
+  <nav id="sidebar" aria-label="Protection tools" data-sidebar-target="panel" <%= "hidden" if menu_hidden %>>
+    <% ProtectionTool.by_category.each do |category, tools| %>
+      <h2><%= category %></h2>
+      <ul>
+        <% tools.each do |tool| %>
+          <li><%= link_to tool.name, tool_path(tool), aria: { current: ("page" if tool == @tool) } %></li>
+        <% end %>
+      </ul>
+    <% end %>
+  </nav>
+
+  <%# Outside the nav so it stays visible when the menu is hidden. %>
+  <button type="button" aria-controls="sidebar" aria-expanded="<%= !menu_hidden %>"
+          data-sidebar-target="button" data-action="sidebar#toggle"><%= menu_hidden ? "Show menu" : "Hide menu" %></button>
+</div>

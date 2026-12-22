@@ -1,3 +1,16 @@
+@font-face {
+  font-family: "Super Bopstar";
+  src: url("super-bopstar.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("figtree.ttf") format("truetype");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
 /* Propshaft serves this file as is; no build step needed. */
 :root {
   --ink: #2d2440;
@@ -10,10 +23,13 @@
 [hidden] { display: none !important; }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   margin: 0;
   background: lavender;
   color: var(--ink);
-  font: 1rem/1.6 system-ui, sans-serif;
+  font: 1rem/1.6 "Figtree", system-ui, sans-serif;
 }
 
 a { color: var(--accent); }
@@ -32,16 +48,13 @@ button, input[type="submit"] {
 input[type="submit"]:disabled { opacity: 0.7; cursor: progress; }
 
 .site-header {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
   padding: 0.75rem 1.25rem;
   border-bottom: 1px solid var(--line);
 }
 
-.brand { color: var(--ink); font-size: 1.25rem; font-weight: 700; text-decoration: none; }
+.brand { color: var(--ink); font-size: 3.75rem; line-height: 1.1; font-weight: 700; text-decoration: none; }
 
-.columns { display: flex; align-items: stretch; min-height: calc(100vh - 4rem); }
+.columns { display: flex; align-items: stretch; flex: 1 0 auto; }
 
 .sidebar {
   flex: 0 0 14rem;
@@ -49,7 +62,9 @@ input[type="submit"]:disabled { opacity: 0.7; cursor: progress; }
   border-right: 1px solid var(--line);
 }
 
-.sidebar h2 { margin: 1.25rem 0 0.25rem; font-size: 0.875rem; color: var(--muted); }
+.sidebar:has(nav[hidden]) { flex-basis: auto; }
+.sidebar nav { margin-bottom: 1.5rem; }
+.sidebar h2 { margin: 1.25rem 0 0.25rem; font-size: 1.125rem; color: var(--ink); }
 .sidebar h2:first-child { margin-top: 0; }
 .sidebar ul { margin: 0; padding: 0; list-style: none; }
 .sidebar a { display: block; padding: 0.3rem 0.6rem; border-radius: 6px; color: var(--ink); text-decoration: none; }
@@ -71,6 +86,14 @@ input[type="submit"]:disabled { opacity: 0.7; cursor: progress; }
 .error { color: #a3203f; }
 .response { padding: 0.25rem 1rem; border-radius: 6px; background: lavender; }
 
+.site-footer {
+  padding: 0.75rem 1.25rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.site-footer p { margin: 0; }
+
 @media (max-width: 60rem) {
   .columns { flex-wrap: wrap; }
   .tool { flex-basis: 20rem; }
@@ -82,3 +105,5 @@ input[type="submit"]:disabled { opacity: 0.7; cursor: progress; }
   .sidebar { border-right: 0; border-bottom: 1px solid var(--line); }
   .tool { padding: 1.25rem; }
 }
+
+.brand, h1, h2 { font-family: "Super Bopstar", system-ui, sans-serif; }

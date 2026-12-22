@@ -24,8 +24,6 @@
 
   <body data-controller="sidebar">
     <header class="site-header">
-      <button type="button" aria-controls="sidebar" aria-expanded="<%= cookies[:sidebar] != "hidden" %>"
-              data-sidebar-target="button" data-action="sidebar#toggle"><%= cookies[:sidebar] == "hidden" ? "Show menu" : "Hide menu" %></button>
       <%= link_to "Art Safe", root_path, class: "brand" %>
     </header>
 
@@ -33,5 +31,13 @@
       <%= render "layouts/sidebar" %>
       <%= yield %>
     </div>
+
+    <footer class="site-footer">
+      <p>
+        Fonts: <%= link_to "Super Bopstar", "https://www.dafont.com/super-bopstar.font" %> by fsuarez913
+        and <%= link_to "Figtree", "https://github.com/erikdkennedy/figtree" %> by Erik Kennedy
+        (<%= link_to "SIL Open Font License", "https://openfontlicense.org" %>).
+      </p>
+    </footer>
   </body>
 </html>

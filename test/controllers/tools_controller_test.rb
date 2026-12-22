@@ -14,11 +14,17 @@ class ToolsControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "credits the fonts in the footer" do
+    get root_url
+    assert_select "footer a[href='https://www.dafont.com/super-bopstar.font']", "Super Bopstar"
+    assert_select "footer a[href='https://github.com/erikdkennedy/figtree']", "Figtree"
+  end
+
   test "remembers a hidden sidebar" do
     cookies[:sidebar] = "hidden"
     get root_url
     assert_select "nav[hidden]"
-    assert_select "button[aria-expanded=false]", "Show menu"
+    assert_select ".sidebar > button[aria-expanded=false]", "Show menu"
   end
 
   test "explains a missing or unsupported file" do
