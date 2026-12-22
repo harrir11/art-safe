@@ -7,6 +7,17 @@
   <h2>Good to know</h2>
   <p><%= @tool.caveat %></p>
   <p><%= link_to "Visit the project's site", @tool.url, rel: "noopener", target: "_blank" %></p>
+
+  <% if @tool.articles.any? %>
+    <h2>Further reading</h2>
+    <% @tool.articles.each do |article| %>
+      <p>
+        <%= link_to article[:title], article[:url], rel: "noopener", target: "_blank" %><br>
+        <span class="source"><%= article[:source] %></span>
+      </p>
+      <p><%= article[:summary] %></p>
+    <% end %>
+  <% end %>
 </main>
 
 <section class="panel" aria-labelledby="test-heading">

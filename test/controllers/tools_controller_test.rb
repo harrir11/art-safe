@@ -20,6 +20,13 @@ class ToolsControllerTest < ActionDispatch::IntegrationTest
     assert_select "footer a[href='https://github.com/erikdkennedy/figtree']", "Figtree"
   end
 
+  test "shows further reading only on tools that have it" do
+    get tool_url("sans-ai")
+    assert_select "main a", "The anti-AI font also blocks screen readers"
+    get tool_url("glaze")
+    assert_select "main h2", text: "Further reading", count: 0
+  end
+
   test "remembers a hidden sidebar" do
     cookies[:sidebar] = "hidden"
     get root_url

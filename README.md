@@ -20,6 +20,19 @@ Uploads are sent to Claude (`app/models/ai_test.rb`) and are not saved by this a
 
 Each test is billed to that account. Set a spend limit in the Claude Console before making the site public.
 
+## Deploy to Vercel
+
+`Dockerfile.vercel` runs the app on Vercel's Container Runtime (beta). From this folder:
+
+    npm install -g vercel
+    vercel link
+    vercel env add SECRET_KEY_BASE --environment production     # paste the output of: bin/rails secret
+    vercel env add ANTHROPIC_API_KEY --environment production   # an API key from the Claude Console
+    vercel --prod
+
+Vercel doesn't keep files the app writes, so SQLite won't work there. The app stores nothing today;
+use a hosted database before adding any data.
+
 ## Tests
 
     bin/rails test

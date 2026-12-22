@@ -11,7 +11,7 @@ class AiTest
   end
 
   MODEL = :"claude-opus-5-6"
-  MAX_FILE_SIZE = 5.megabytes
+  MAX_FILE_SIZE = 4.megabytes # Vercel rejects requests over 4.5 MB
   MAX_TEXT_SIZE = 100.kilobytes
   IMAGE_TYPES = %w[image/png image/jpeg image/gif image/webp].freeze
   ACCEPT = { image: ".png,.jpg,.jpeg,.gif,.webp", text: ".txt,.html,.htm,.pdf,.png,.jpg,.jpeg,.gif,.webp" }.freeze
@@ -78,7 +78,7 @@ class AiTest
   def file_block
     raise Error, "Choose a file first." unless @file.respond_to?(:tempfile)
     raise Error, "That file is empty." if @file.size.zero?
-    raise Error, "That file is too big. The limit is 5 MB." if @file.size > MAX_FILE_SIZE
+    raise Error, "That file is too big. The limit is 4 MB." if @file.size > MAX_FILE_SIZE
 
     data = @file.tempfile.tap(&:rewind).read.b
     # Judge the type by the file's contents, not the name or type the browser claims.

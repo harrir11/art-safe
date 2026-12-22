@@ -1,9 +1,9 @@
 # The protection tools listed in the sidebar. Edit names and descriptions here.
 class ProtectionTool
-  attr_reader :name, :category, :summary, :caveat, :url
+  attr_reader :name, :category, :summary, :caveat, :url, :articles
 
-  def initialize(name:, category:, summary:, caveat:, url:)
-    @name, @category, @summary, @caveat, @url = name, category, summary, caveat, url
+  def initialize(name:, category:, summary:, caveat:, url:, articles: [])
+    @name, @category, @summary, @caveat, @url, @articles = name, category, summary, caveat, url, articles
   end
 
   def slug = name.parameterize
@@ -27,7 +27,13 @@ class ProtectionTool
       { name: "Sans AI",
         summary: "A typeface and Chrome extension from RMIT University. Text looks normal to people, but copying or scraping it produces unreadable characters.",
         caveat: "It targets bulk scrapers, not AI that looks at a picture of the page. It can also break copying, search and translation. Try both the copied text and a screenshot.",
-        url: "https://www.rmit.edu.au/about/schools-colleges/media-and-communication/industry/sans-ai" }
+        url: "https://www.rmit.edu.au/about/schools-colleges/media-and-communication/industry/sans-ai",
+        articles: [
+          { title: "The anti-AI font also blocks screen readers",
+            source: "Brad Shroyer, Veteran Design, December 7, 2026",
+            summary: "A one-sentence test of the Sans AI extension with a screen reader, VoiceOver on a Mac. Web mode was read as silence. Social mode came out garbled, with \"Room 204\" reaching the screen reader as \"mooR 402\". The author advises keeping the font off anything people must be able to read.",
+            url: "https://www.veterandesign.com/notes/the-anti-ai-font-also-blocks-screen-readers" }
+        ] }
     ],
     "Image Protection" => [
       { name: "Nightshade",

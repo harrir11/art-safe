@@ -1,0 +1,12 @@
+# Keep secrets, local data and development files out of the image.
+.git
+.env*
+.vercel
+.bundle
+config/*.key
+log/*
+tmp/*
+storage/*
+public/assets
+test
+Dockerfile*

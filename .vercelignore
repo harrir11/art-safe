@@ -1,0 +1,9 @@
+# The Vercel CLI doesn't follow this project's .gitignore, so list private and local files here too.
+.env*
+.bundle
+config/*.key
+/log
+/storage
+/tmp
+/test
+/public/assets

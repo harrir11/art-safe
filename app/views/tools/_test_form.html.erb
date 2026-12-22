@@ -3,7 +3,7 @@
   <%= form.label :file, "Upload a file" %>
   <%= form.file_field :file, accept: AiTest::ACCEPT.fetch(tool.test_kind), required: true, aria: { describedby: "file-help" } %>
   <p id="file-help" class="help">
-    <%= AiTest::FORMATS.fetch(tool.test_kind) %>, up to 5 MB. Your file is sent to Anthropic's Claude AI.
+    <%= AiTest::FORMATS.fetch(tool.test_kind) %>, up to 4 MB. Your file is sent to Anthropic's Claude AI.
     Art Safe doesn't keep a copy, but Anthropic may retain it for a limited time.
   </p>
   <%= form.submit "See how AI responds", data: { turbo_submits_with: "Waiting for AI…" } %>
